@@ -12,7 +12,7 @@ export class AuthService{
 
     private url = 'http://localhost:3000/auth';
 
-    postAuthService(dto: AuthRequest) {
-        return this.http.post(`${this.url}/login`, dto);
+    postAuthService(dto: AuthRequest) : Observable<AuthResponse> {
+        return this.http.post<AuthResponse>(`${this.url}/login`, dto);
     }
 }
