@@ -1,4 +1,5 @@
 export interface AuthResponse{
-    codigo: string;
-    mensaje: string;
+    id: number
+    username: string
+    roleId: number
 }
