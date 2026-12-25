@@ -9,13 +9,8 @@ export const routes: Routes = [
   {
     path: 'auth',
     loadChildren: () =>
-      import('./auth/auth-module')
-        .then(m => m.AuthModule)
-  },
-  {
-    path: 'admin',
-    loadChildren: () =>
-      import('./admin/admin-routing.module')
-        .then(m => m.AdminRoutingModule)
+
+      import('./auth/auth.routes')
+        .then(m => m.AUTH_ROUTES)
   }
 ];
