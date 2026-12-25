@@ -1,12 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { AuthService } from '../services/auth.service';
 import { AuthRequest } from '../request/index.request';
 import { Router } from '@angular/router';
-import { signal } from '@angular/core';
+
+import { InputC } from '../../shared/components/input/input';
+import { Label } from '../../shared/components/label/label';
 
 @Component({
   selector: 'app-auth',
-  standalone: false,
+  standalone: true,
+  imports: [
+    FormsModule,
+    InputC,
+    Label],
   templateUrl: './auth.componet.html',
   styleUrl: './auth.componet.css',
 })
@@ -21,9 +28,9 @@ export class AuthComponet {
   systemError: boolean = false;
   showPassword: boolean = false;
 
-  constructor(private readonly authService: AuthService,
-    private router: Router
-  ) { }
+  constructor(
+    private readonly authService: AuthService,
+    private router: Router) { }
 
   authComponent() {
     const user = [this.username, this.password];
@@ -48,8 +55,6 @@ export class AuthComponet {
           default:
             break;
         }
-
-
       },
       error: (error) => {
         if (error.status === 401) {
