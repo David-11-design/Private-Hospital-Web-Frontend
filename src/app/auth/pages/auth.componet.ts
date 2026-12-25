@@ -1,11 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { AuthService } from '../services/auth.service';
 import { AuthRequest } from '../request/index.request';
-import { signal } from '@angular/core';
+
+import { InputC } from '../../shared/components/input/input';
+import { Label } from '../../shared/components/label/label';
 
 @Component({
   selector: 'app-auth',
-  standalone: false,
+  standalone: true,
+  imports: [
+    FormsModule,
+    InputC,
+    Label,],
   templateUrl: './auth.componet.html',
   styleUrl: './auth.componet.css',
 })
@@ -26,7 +33,7 @@ export class AuthComponet {
     const user = [this.username, this.password];
 
     if (this.validateFields(user)) { return; }
-    
+
     const authRequest: AuthRequest = { Username: this.username.trim(), PasswordHash: this.password.trim() };
     this.authService.postAuthService(authRequest).subscribe({
       next: (response) => {
@@ -56,7 +63,7 @@ export class AuthComponet {
         confi = true;
       }
     }
-    
+
     return confi;
   }
 

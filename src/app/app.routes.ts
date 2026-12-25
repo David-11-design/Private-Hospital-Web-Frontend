@@ -9,7 +9,7 @@ export const routes: Routes = [
   {
     path: 'auth',
     loadChildren: () =>
-      import('./auth/auth-module')
-        .then(m => m.AuthModule)
+      import('./auth/auth.routes')
+        .then(m => m.AUTH_ROUTES)
   }
 ];
