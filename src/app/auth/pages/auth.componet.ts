@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../services/auth.service';
 import { AuthRequest } from '../request/index.request';
+import { Router } from '@angular/router';
 
 import { InputC } from '../../shared/components/input/input';
 import { Label } from '../../shared/components/label/label';
@@ -27,7 +28,9 @@ export class AuthComponet {
   systemError: boolean = false;
   showPassword: boolean = false;
 
-  constructor(private readonly authService: AuthService) { }
+  constructor(
+    private readonly authService: AuthService,
+    private router: Router) { }
 
   authComponent() {
     const user = [this.username, this.password];
@@ -38,6 +41,20 @@ export class AuthComponet {
     this.authService.postAuthService(authRequest).subscribe({
       next: (response) => {
         /* Handle successful authentication */
+        switch (response.roleId) {
+          case 1:
+            this.router.navigate(['/admin']);
+            break;
+          case 2:
+            this.router.navigate(['/receptionist']);
+            break;
+          case 3:
+            this.router.navigate(['/doctor']);
+            break;
+
+          default:
+            break;
+        }
       },
       error: (error) => {
         if (error.status === 401) {
